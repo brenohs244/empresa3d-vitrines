@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Placa de Balcão PIX QR Code + Wi-Fi Personalizada</title>
+<style>
+:root{--bg:#0f1724;--card:#182336;--line:#2a3a54;--ink:#eef3f9;--muted:#9fb1c6;--accent:#f6a94b;--ok:#5ad29f}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 56px}
+.hero{background:linear-gradient(145deg,#19283f,#121c2c);border:1px solid var(--line);border-radius:18px;padding:22px 18px;margin-bottom:18px}
+.eyebrow{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.handle{float:right;font-size:12px;color:var(--ok);font-weight:700}
+h1{margin:0 0 8px;font-size:24px;line-height:1.2}
+.sub{margin:0 0 12px;color:var(--muted);font-size:14px}
+.prazo{background:#14332d;border:1px solid #2b7362;color:#b8f5dc;border-radius:10px;padding:10px 12px;font-size:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.step h2{margin:0 0 12px;font-size:15px;color:#ffd296}
+.items{display:grid;gap:10px}
+.item-btn{width:100%;text-align:left;background:#121b2b;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:13px;cursor:pointer}
+.item-btn.active{border-color:var(--accent);background:#1e2d45;box-shadow:0 0 0 1px var(--accent)}
+.item-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item-top strong{font-size:15px}
+.price{color:var(--ok);font-weight:800;white-space:nowrap}
+.item-desc{margin:5px 0 0;color:var(--muted);font-size:13px}
+.kit-pill{display:inline-block;margin-top:8px;background:#24374f;color:#ffd79d;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:700}
+.colors{display:flex;flex-wrap:wrap;gap:8px}
+.color-btn{background:#121b2b;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:8px 14px;font-size:13px;cursor:pointer}
+.color-btn.active{background:var(--accent);border-color:var(--accent);color:#121a27;font-weight:800}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:12px;color:var(--muted);font-weight:600}
+input[type=text],input[type=number]{width:100%;background:#0e1624;border:1px solid #354965;color:var(--ink);border-radius:10px;padding:11px 12px;font-size:15px}
+.qty-row{display:flex;gap:8px;align-items:center}
+.qty-row button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#121b2b;color:var(--ink);font-size:20px;cursor:pointer}
+.qty-row input{text-align:center;max-width:96px}
+.summary{background:#101928;border:1px dashed #3d5473;border-radius:12px;padding:12px;font-size:13px;color:#d6e3f0;white-space:pre-line;margin-bottom:12px}
+.cta{display:block;width:100%;text-align:center;background:var(--accent);color:#121a27;font-weight:800;font-size:15px;border:0;border-radius:12px;padding:14px 16px;text-decoration:none;cursor:pointer}
+.secondary{display:block;width:100%;margin-top:8px;background:#1d2c42;border:1px solid #38506e;color:var(--ink);font-weight:600;font-size:13px;border-radius:10px;padding:10px 14px;cursor:pointer}
+.status{margin:8px 0 0;font-size:12px;color:var(--ok);min-height:16px}
+.foot{text-align:center;color:#7f93a8;font-size:11px;margin-top:20px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="handle">@souza.brenohenrique</span>
+    <span class="eyebrow">Personalizados Sob Encomenda</span>
+    <h1>Placa de Balcão PIX QR Code + Wi-Fi Personalizada</h1>
+    <p class="sub">Chega de papel amassado no caixa ou repetir a senha do Wi-Fi o dia inteiro. Display sob encomenda (12 × 16 cm) com sua marca em alto-relevo, QR Code de leitura rápida e base inclinada de 15°.</p>
+    <div class="prazo">Produção sob encomenda com sinal de 50% no PIX após conferir seu nome, chave PIX e Wi-Fi. Prazo confirmado pela fila real + foto da placa pronta antes do envio.</div>
+  </section>
+
+  <section class="step">
+    <h2>1. Escolha o modelo</h2>
+    <div id="items" class="items"></div>
+  </section>
+
+  <section class="step">
+    <h2>2. Escolha a cor</h2>
+    <div id="colors" class="colors"></div>
+  </section>
+
+  <section class="step">
+    <h2>3. Personalização e quantidade</h2>
+    <div id="nome-wrap" class="field">
+      <label for="nome-input">Nome ou texto desejado (<span id="nome-lim">0/12</span>)</label>
+      <input id="nome-input" type="text" placeholder="Digite o nome para personalizar">
+    </div>
+    <div class="field">
+      <label for="qty-input">Quantidade</label>
+      <div class="qty-row">
+        <button id="qty-minus" type="button" aria-label="Diminuir quantidade">−</button>
+        <input id="qty-input" type="number" min="1" max="100" value="1">
+        <button id="qty-plus" type="button" aria-label="Aumentar quantidade">+</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2>4. Pedir orçamento pronto</h2>
+    <div id="summary" class="summary"></div>
+    <a id="cta-link" class="cta" href="#" target="_blank" rel="noopener noreferrer">Pedir Orçamento Pronto no WhatsApp</a>
+    <button id="copy-msg" class="secondary" type="button">Copiar mensagem pronta</button>
+    <p id="copy-status" class="status" role="status"></p>
+  </section>
+
+  <p class="foot">Catálogo estático local · Sem cadastro · Atendimento direto com quem produz</p>
+</main>
+<script>
+"use strict";
+const CFG = {"slug": "placa-pix-balcao", "titulo_nicho": "Placa de Balcão PIX QR Code + Wi-Fi Personalizada", "subtitulo_promessa": "Chega de papel amassado no caixa ou repetir a senha do Wi-Fi o dia inteiro. Display sob encomenda (12 × 16 cm) com sua marca em alto-relevo, QR Code de leitura rápida e base inclinada de 15°.", "canal_destino": "whatsapp", "destino_contato": "5516992279244", "perfil_instagram": "@souza.brenohenrique", "cores_exibidas": ["Preto e Branco (Alto Contraste)", "Branco e Preto", "Verde e Branco", "Preto e Verde"], "prazo_base_texto": "Produção sob encomenda com sinal de 50% no PIX após conferir seu nome, chave PIX e Wi-Fi. Prazo confirmado pela fila real + foto da placa pronta antes do envio.", "itens": [{"sku": "SKU-PLACA-PIX-01", "titulo": "Placa de Balcão PIX QR Code + Wi-Fi (12 × 16 cm)", "descricao_curta": "Display completo com base inclinada de 15° no ângulo exato da câmera do celular, área de QR Code 7,6 × 7,6 cm em alto contraste, nome do seu negócio (até 28 caracteres) e dados do Wi-Fi no mesmo balcão.", "preco_unitario_brl": 36.22, "preco_kit_texto": "Combo Balcão 2 placas (Caixa + Recepção/Mesas) no PIX: R$ 66,40", "imagem_rel": "", "personalizavel": true, "limite_caracteres": 28}, {"sku": "SKU-PLACA-PIX-CAIXA", "titulo": "Placa de Balcão PIX Direto no Caixa + Chave e Marca", "descricao_curta": "Focada em agilizar a fila do pagamento: QR Code PIX em alto contraste, chave escrita com clareza e nome do seu estabelecimento (até 28 caracteres) em relevo com base firme removível.", "preco_unitario_brl": 36.22, "preco_kit_texto": "Kit 2 caixas no PIX: R$ 66,40 · Kit 3 pontos de atendimento: R$ 96,57", "imagem_rel": "", "personalizavel": true, "limite_caracteres": 28}, {"sku": "SKU-PLACA-PIX-INSTA", "titulo": "Placa de Balcão PIX + Instagram ou Avaliação", "descricao_curta": "Receba no PIX e convide cada cliente a seguir seu perfil ou avaliar sua loja na hora. Placa 12 × 16 cm com base inclinada de 15°, nome da sua marca (até 28 caracteres) e leitura rápida no balcão.", "preco_unitario_brl": 36.22, "preco_kit_texto": "Kit 2 placas (Caixa + Salão/Consultório): R$ 66,40 · Kit 3 placas: R$ 96,57 no PIX", "imagem_rel": "", "personalizavel": true, "limite_caracteres": 28}]};
+let itemIdx = 0;
+let colorIdx = 0;
+const brl = (v) => Number(v || 0).toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
+const $ = (id) => document.getElementById(id);
+
+function currentItem() { return CFG.itens[itemIdx] || CFG.itens[0]; }
+function currentColor() { return CFG.cores_exibidas[colorIdx] || CFG.cores_exibidas[0] || "Preto"; }
+
+function buildMessage() {
+  const it = currentItem();
+  const qty = Math.max(1, parseInt($("qty-input").value, 10) || 1);
+  const nome = ($("nome-input").value || "").trim();
+  const lines = [
+    "Olá! Vim pela vitrine *" + CFG.titulo_nicho + "* e gostaria de um orçamento:",
+    "• Modelo: " + it.titulo + " (" + it.sku + ")",
+    "• Cor: " + currentColor(),
+    "• Quantidade: " + qty + " unidade(s)",
+  ];
+  if (it.personalizavel) {
+    lines.push("• Personalização: " + (nome || "(a combinar)"));
+  }
+  if (it.preco_kit_texto && qty > 1) {
+    lines.push("• Interesse em condição de kit: " + it.preco_kit_texto);
+  }
+  lines.push("Pode confirmar o prazo na fila e os dados para o sinal PIX?");
+  return lines.join("\n");
+}
+
+function buildTargetUrl(msg) {
+  if (CFG.canal_destino === "whatsapp") {
+    const digits = String(CFG.destino_contato || "").replace(/\D+/g, "");
+    return "https://wa.me/" + digits + "?text=" + encodeURIComponent(msg);
+  }
+  const handle = String(CFG.destino_contato || CFG.perfil_instagram || "").replace(/^@+/, "").trim();
+  return "https://ig.me/m/" + encodeURIComponent(handle);
+}
+
+function renderItems() {
+  const box = $("items");
+  box.innerHTML = "";
+  CFG.itens.forEach((it, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "item-btn" + (idx === itemIdx ? " active" : "");
+    const top = document.createElement("div");
+    top.className = "item-top";
+    const strong = document.createElement("strong");
+    strong.textContent = it.titulo;
+    const price = document.createElement("span");
+    price.className = "price";
+    price.textContent = brl(it.preco_unitario_brl);
+    top.append(strong, price);
+    const desc = document.createElement("p");
+    desc.className = "item-desc";
+    desc.textContent = it.descricao_curta;
+    btn.append(top, desc);
+    if (it.preco_kit_texto) {
+      const pill = document.createElement("span");
+      pill.className = "kit-pill";
+      pill.textContent = it.preco_kit_texto;
+      btn.append(pill);
+    }
+    btn.addEventListener("click", () => { itemIdx = idx; updateAll(); });
+    box.append(btn);
+  });
+}
+
+function renderColors() {
+  const box = $("colors");
+  box.innerHTML = "";
+  CFG.cores_exibidas.forEach((cor, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "color-btn" + (idx === colorIdx ? " active" : "");
+    btn.textContent = cor;
+    btn.addEventListener("click", () => { colorIdx = idx; updateAll(); });
+    box.append(btn);
+  });
+}
+
+function updateSummary() {
+  const it = currentItem();
+  const wrap = $("nome-wrap");
+  const inp = $("nome-input");
+  const lim = Number(it.limite_caracteres || 0);
+  wrap.hidden = !it.personalizavel;
+  inp.maxLength = lim > 0 ? lim : 40;
+  if (lim > 0 && inp.value.length > lim) inp.value = inp.value.slice(0, lim);
+  $("nome-lim").textContent = inp.value.length + "/" + (lim || 40);
+  const msg = buildMessage();
+  $("summary").textContent = msg;
+  $("cta-link").href = buildTargetUrl(msg);
+}
+
+function updateAll() {
+  renderItems();
+  renderColors();
+  updateSummary();
+}
+
+$("nome-input").addEventListener("input", updateSummary);
+$("qty-input").addEventListener("input", updateSummary);
+$("qty-minus").addEventListener("click", () => {
+  const el = $("qty-input");
+  el.value = Math.max(1, (parseInt(el.value, 10) || 1) - 1);
+  updateSummary();
+});
+$("qty-plus").addEventListener("click", () => {
+  const el = $("qty-input");
+  el.value = Math.min(100, (parseInt(el.value, 10) || 1) + 1);
+  updateSummary();
+});
+$("copy-msg").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(buildMessage());
+    $("copy-status").textContent = "Mensagem copiada! Agora é só colar no chat.";
+  } catch {
+    $("copy-status").textContent = "Selecione o texto acima para copiar.";
+  }
+});
+$("cta-link").addEventListener("click", () => {
+  if (CFG.canal_destino === "instagram_direct" && navigator.clipboard) {
+    navigator.clipboard.writeText(buildMessage()).catch(() => {});
+    $("copy-status").textContent = "Mensagem copiada automaticamente — cole no Direct que acabou de abrir!";
+  }
+});
+updateAll();
+</script>
+</body>
+</html>
